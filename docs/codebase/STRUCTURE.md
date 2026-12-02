@@ -17,6 +17,8 @@
 | `docs/`               | Volunteer content guide and generated codebase reference docs                        | `docs/content-guide.md`, `docs/codebase/*`      |
 | `.github/workflows/`  | GitHub Pages build and deployment workflow                                           | `.github/workflows/deploy.yml`                  |
 | `dist/`               | Generated build output; do not use as source convention                              | `angular.json` output behavior                  |
+| `graphify-out/`       | Generated knowledge graph (graph.json, report, HTML view); do not hand-edit          | `.gitattributes`, `CLAUDE.md`                   |
+| `.claude/`            | Claude Code settings, graphify hooks, project skills, and path rules                 | `.claude/settings.json`, `.claude/skills/*`     |
 
 ### 2) Entry Points
 

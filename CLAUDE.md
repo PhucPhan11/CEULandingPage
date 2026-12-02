@@ -87,6 +87,21 @@ Commands come from `package.json` and `.github/workflows/deploy.yml`. Status is 
 - Writing or changing tests: `docs/codebase/TESTING.md`
 - Editing `public/data/team-data.json` or images: `docs/content-guide.md` (the path rule loads automatically)
 - Checking open launch items (sample copy, base path): `implementation_notes.md`
+- Asking how pieces relate (doc ↔ code, image ↔ data, cross-section): `graphify query`/`path`/`explain`, then `graphify-out/GRAPH_REPORT.md`
+
+## Keeping the knowledge graph current (graphify-out/)
+
+`graphify-out/` is committed and generated. Never hand-edit it. The git hooks (`graphify hook install`, per clone)
+refresh **code** only (.ts/.css/.json/.yml) after commit, checkout, merge, and rebase. Markdown, Angular `.html`
+templates, and images need the LLM pass, so:
+
+- Changed code: run `graphify update .` before committing and stage `graphify-out/` with the change,
+  so the post-commit hook leaves no dirty `graph.json` behind.
+- Changed any `.md`, `src/**/*.html` template, or `public/ceu-img/**` image: run `/graphify . --update` before
+  calling the task done (only changed files are re-extracted, and the rest come from cache).
+- Deleted or renamed files: `graphify update . --force`, because the shrink guard refuses a smaller graph otherwise.
+- Fresh clone: `uv tool install graphifyy`, then `graphify hook install`. Without graphify installed, the
+  `.claude/settings.json` hooks just print a non-blocking error.
 
 ## Keep docs in sync
 
@@ -95,3 +110,14 @@ Commands come from `package.json` and `.github/workflows/deploy.yml`. Status is 
 - Deployment or base path changed: update `README.md` and the `--base-href` in `.github/workflows/deploy.yml`.
 - Source or config structure changed: update the matching file in `docs/codebase/`.
 - A milestone was finished or an open item added: update `implementation_notes.md`.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
