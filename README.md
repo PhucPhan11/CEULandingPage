@@ -83,6 +83,20 @@ integration inventory, testing patterns, and maintenance concerns are in
 [`docs/codebase/`](docs/codebase/). Keep those documents aligned with source
 and configuration changes that affect future contributors or coding agents.
 
+### Knowledge graph (optional, for Claude Code)
+
+`graphify-out/` holds a generated knowledge graph of the code, docs, and images
+(open `graphify-out/graph.html` in a browser, or read `GRAPH_REPORT.md`). Claude
+Code uses it automatically through `.claude/settings.json`. To keep it current on
+your clone:
+
+```bash
+uv tool install graphifyy   # or: pip install graphifyy
+graphify hook install       # refresh the graph after commit/checkout/merge
+```
+
+Don't edit `graphify-out/` by hand, and expect large `graph.json` diffs in pull requests.
+
 ## Deployment
 
 The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)

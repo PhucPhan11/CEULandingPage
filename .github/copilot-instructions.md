@@ -136,6 +136,8 @@ npm run watch
 - Keep public data privacy-safe: do not add private phone numbers, home
   addresses, personal accounts, or player photos without consent. Use the
   documented empty-photo behavior when no public photo is approved.
+- `graphify-out/` is a generated knowledge graph. Do not hand-edit it, and
+  treat large `graphify-out/graph.json` diffs in pull requests as expected.
 - Put reusable bilingual schedule/result labels in
   `src/app/shared/content-labels.ts`; put reusable SVG contact marks in the
   `contact-icon` component instead of adding an icon dependency for one-off
